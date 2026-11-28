@@ -131,7 +131,7 @@
             ++terminal_row;
             if (terminal_row == VGA_HEIGHT){
                     terminal_scroll();
-                    terminal_column = VGA_HEIGHT - 1;
+                    terminal_row = VGA_HEIGHT - 1;
                 }
             return;
 
@@ -201,14 +201,19 @@
                    
                 }
                     /*this is so buggy. im trying to implement the uhh tab thing if we press tab it brings 4 columns to the right*/
-                 /*if (c == '\t'){
-                    ++terminal_column;
-                    terminal_writestring(" ");
-                } */
+             
             }  
 
+                if (c == '\t'){
+                    
+                    terminal_putchar(' ');
+                    terminal_putchar(' ');
+                    terminal_putchar(' ');
+                    terminal_putchar(' ');
+                } 
+
             /*checks its a valid character and if it is prints it (part of the tab bug)*/
-            else if (c != 0){
+            else if (c != 0 && c != '\t'){
                 terminal_putchar(c);
             }
                 
