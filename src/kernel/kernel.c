@@ -204,7 +204,7 @@
              
             }  
 
-                if (c == '\t'){
+               else if (c == '\t'){
                     
                     terminal_putchar(' ');
                     terminal_putchar(' ');
