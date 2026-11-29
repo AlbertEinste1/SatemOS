@@ -1,0 +1,4 @@
+1; blinking cursor follows character cursor
+2; a shell
+3; skibidi toilet
+4; thanks
