@@ -114,9 +114,26 @@
     
     }
 
+        void setcursor(void){
+        uint16_t pos = terminal_row * 80 + terminal_column;
+        /*SO beautifuly lost!!!*/
+
+        /*Now that I think about it, It's really that simple!*/
+
+        outb(0x3D4, 0x0F);
+        /**/
+        outb(0x3D5, (uint8_t)(pos & 0xFF));
+        /**/
+        outb(0x3D4, 0x0E);
+        /**/
+        outb(0x3D5, (uint8_t)(pos >> 8)& 0xFF) ;
+
+    }
+
     void terminal_putchar(char c)
     {
         /*handles the \n support for the excercise*/
+        
 
          if (terminal_column == VGA_WIDTH){
                 terminal_column = 0;
@@ -133,6 +150,7 @@
                     terminal_scroll();
                     terminal_row = VGA_HEIGHT - 1;
                 }
+                setcursor();
             return;
 
            
@@ -170,7 +188,7 @@
 /*basic keyboard driver*/
 
     /*finally my stupid ass added static, still on a loop fuck*/
-    static inline void readkey(void){
+     void readkey(void){
         static const char keymap[128] = {
             0, 0, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '\b',
             '\t', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
@@ -199,7 +217,7 @@
                 
                 terminal_writestring(" ");
                 --terminal_column;
-                   
+                   setcursor();
                 }
                     /*this is so buggy. im trying to implement the uhh tab thing if we press tab it brings 4 columns to the right*/
              
@@ -219,7 +237,12 @@
             }
                 
                 
-            
+            /*yep. shit*/
+
+
+            setcursor();
+           
+            }
         }
 
         
@@ -227,7 +250,7 @@
     }
 
 
-    }
+    
     void kernel_main(void)
     {
         
