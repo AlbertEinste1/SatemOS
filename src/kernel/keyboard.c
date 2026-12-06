@@ -1,11 +1,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "keyboard.h"
-#include "vga.h"
 #include "io.h"
 
 
- void readkey(void)
+ char readkey(void)
         {
         static const char keymap[128] = {
             0, 0, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '\b',
@@ -27,52 +26,39 @@
 
         /*eh, just a character map*/
         
+       
         if (status & 0x01){ 
         uint16_t port2 = 0x60;
         uint8_t data = inb(port2);
          if (data == 0x3A){
 
                 shiftCAP = !shiftCAP;
-                return;
+                return 0;
             }
         /*we check if the data isnt above 128 to obviously avoid printing a letter twice*/
-        if (data < 128){
-            char c = keymap[data];
-            char C = KEYMAP[data];
-        
-            /*checks if we pressed backspace then does another safecheck making sure we are not below column 0*/
-           if (c == '\b'){
-            terminal_backspace();
-           }
-                    /*this is so buggy. im trying to implement the uhh tab thing if we press tab it brings 4 columns to the right*/
+        if (data >= 128){
+            return 0;
+        }  
              
-              
+              if (shiftCAP)
+              {
 
-               else if (c == '\t'){
-                    
-                    terminal_putchar(' ');
-                    terminal_putchar(' ');
-                    terminal_putchar(' ');
-                    terminal_putchar(' ');
-                } 
+                return KEYMAP[data];
+              }
+              else{
+                return keymap[data];
+              }
 
-            /*checks its a valid character and if it is prints it (part of the tab bug)*/
-            else if (c != 0){
-                if (shiftCAP == true){
-                terminal_putchar(C);
-            }
-            else if (shiftCAP == false){
-                terminal_putchar(c);
-            }
-        }
+               
+
+           
+        
+        
             
-            /*FUCK THIS*/
-        }
-                
-            /*yep. shit*/
+            
 
 
-            setcursor();
            
             }
+            return 0;
         }

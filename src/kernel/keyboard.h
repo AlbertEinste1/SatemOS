@@ -1,6 +1,6 @@
 #ifndef KEYBOARD_H
 #define KEYBOARD_H
 
-void readkey(void);
+char readkey(void);
 
 #endif
