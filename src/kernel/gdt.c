@@ -1,6 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "gdt.h"
 
 
 /*
@@ -35,4 +36,14 @@ struct gdt_ptr
 struct gdt_entry gdt[6];
 struct gdt_ptr gdt_pointer;
 
+/*I'm gonna admit I do KIND of understand how this works but I've had enough trying to figure it out ill just try to find code that maybe helps*/
+/*doctor coconut merry christmas is for you doctor nut hey hey doctor nut doctor nut doctor coconut merry christimas is for you co co co nut hey*/
 
+/*Found this piece of code. Might be a piece of cake*/
+
+/*سلام عليكم عليكم السلام*/
+void gdtplacebits(uint8_t index, uint32_t base, uint32_t limit, uint8_t access, uint8_t flags)
+{
+    gdt[index].base_low = base & 0xFFF;
+    gdt[index].base_middle = (base >> 16) & 0xFF;
+}
