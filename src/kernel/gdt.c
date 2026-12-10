@@ -44,6 +44,26 @@ struct gdt_ptr gdt_pointer;
 /*سلام عليكم عليكم السلام*/
 void gdtplacebits(uint8_t index, uint32_t base, uint32_t limit, uint8_t access, uint8_t flags)
 {
-    gdt[index].base_low = base & 0xFFF;
+    gdt[index].base_low = base & 0xFFFF;
     gdt[index].base_middle = (base >> 16) & 0xFF;
+    gdt[index].base_high = (base >> 24) & 0xFF;
+    gdt[index].low_limit = limit & 0xFFFF;
+    gdt[index].granularity = ((limit >> 16) & 0x0F) | ((flags & 0x0F) << 4);
+    gdt[index].access = access;
+}
+
+extern void gdt_flush(uint32_t);
+
+void gdt_init(void)
+{
+    gdt_pointer.limit = sizeof(gdt) - 1;
+    gdt_pointer.base = (uint32_t)&gdt;
+
+    gdtplacebits(0, 0, 0,  0x00, 0x0); /*I think null (its actually null i guarantee chill)*/
+    gdtplacebits(1, 0, 0xFFFFF, 0x9A, 0xC); /*kernel code*/
+    gdtplacebits(2, 0, 0xFFFFF, 0x92, 0xC); /*kernel data*/
+    gdtplacebits(3, 0, 0xFFFFF, 0xFA, 0xC); /*user code*/
+    gdtplacebits(4, 0, 0xFFFFF, 0xF2, 0xC); /*user data*/
+
+    gdt_flush((uint32_t)&gdt_pointer);
 }
