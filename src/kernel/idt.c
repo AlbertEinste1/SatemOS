@@ -25,13 +25,21 @@ struct idt_pointer
     uint32_t base;
 }__attribute__((packed));
 
-void idt_set_gate()
+void idt_set_gate(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)
 {
-    uint8_t num;
-    uint32_t base;
-    uint16_t sel;
-    uint8_t flags;
+    idt[num].handler_low = base & 0xFFFF;
+    idt[num].handler_high = (base >> 16) & 0xFFFF;
+    idt[num].selector = sel;
+    idt[num].zero = 0;
+    idt[num].flags = flags;
+    
+    
+
     
 }
 struct idt_entry idt[256];
 struct idt_pointer idtp;
+
+
+
+/*Honestly, I do not know what to do rn....*/
