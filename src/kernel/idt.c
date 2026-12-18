@@ -9,6 +9,8 @@
 
 
 /*The idt entry boi*/
+
+
 struct idt_entry 
 {
     uint16_t handler_low;
@@ -25,6 +27,10 @@ struct idt_pointer
     uint32_t base;
 }__attribute__((packed));
 
+struct idt_entry idt[256];
+struct idt_pointer idtp;
+
+
 void idt_set_gate(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)
 {
     idt[num].handler_low = base & 0xFFFF;
@@ -32,14 +38,12 @@ void idt_set_gate(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)
     idt[num].selector = sel;
     idt[num].zero = 0;
     idt[num].flags = flags;
-    
-    
-
-    
 }
-struct idt_entry idt[256];
-struct idt_pointer idtp;
+
+
+
 
 
 
 /*Honestly, I do not know what to do rn....*/
+/*Honestly I am the GOAT*/
