@@ -52,10 +52,17 @@ void shell(void)
              terminal_writestring("1. I don't know. Thank you!\n");   
             
             }
+
+            if (strcmp(buffer, "divide0x0satemos") == 0){
+                asm volatile("int $0x0");
+            }
              len = 0;
             terminal_writestring("satem> ");
             setcursor();
         }
+      
+
+       
         else if (c >= 32 && c <= 126)
              {
                 if (len < MAX_INPUT - 1){
@@ -66,3 +73,5 @@ void shell(void)
              }
     }
 }
+
+/*As in december 10th, 2026 at 11:36 AM, this is currently W.I.P*/
