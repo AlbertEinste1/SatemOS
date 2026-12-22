@@ -52,6 +52,7 @@ void gdtplacebits(uint8_t index, uint32_t base, uint32_t limit, uint8_t access, 
     gdt[index].access = access;
 }
 
+
 extern void gdt_flush(uint32_t);
 
 void gdt_init(void)
