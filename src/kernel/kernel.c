@@ -5,6 +5,7 @@
 #include "keyboard.h"
 #include "shell.h"
 #include "idt.h"
+#include "gdt.h"
 
 #if defined (__linux__)
     #error "STOP USING LINUX NOW!"
@@ -19,6 +20,7 @@
   void kernel_main(void)
     {
      init_idt();
+     gdt_init();
        
         terminal_initialize();
 
