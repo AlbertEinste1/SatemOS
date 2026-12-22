@@ -117,9 +117,31 @@
     }
     
     
-        
+      /*Interruption red screen*/  
+void red_screen(void)
+{
+    terminal_setcolor(vga_entry_color(VGA_COLOR_WHITE, VGA_COLOR_RED));
+    for (size_t y = 0; y < VGA_HEIGHT; y++) {
+    for (size_t x = 0; x < VGA_WIDTH; x++) {
+        const size_t index = y * VGA_WIDTH + x;
+        terminal_buffer[index] = vga_entry(' ', terminal_color);
+    }
+}
+}
 
-
+/*Interruption blue screen*/
+void blue_screen(void)
+{
+    terminal_setcolor(vga_entry_color(VGA_COLOR_WHITE, VGA_COLOR_BLUE));
+    for (size_t y = 0; y < VGA_HEIGHT; y++) {
+    for (size_t x = 0; x < VGA_WIDTH; x++) {
+        const size_t index = y * VGA_WIDTH + x;
+        terminal_buffer[index] = vga_entry(' ', terminal_color);
+    }
+}
+terminal_row = 0;
+terminal_column = 0;
+}
     
 
      void terminal_write(const char* data, size_t size)

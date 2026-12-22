@@ -2,7 +2,9 @@
 #include <stddef.h>
 #include <stdbool.h>
 #include "idt.h"
+#include "vga.h"
 
+extern void isr0();
 /*Spaghetti code written By;
     AlbertEinste1 at 6:46 PM 12/12/2026*/
 
@@ -40,9 +42,30 @@ void idt_set_gate(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)
     idt[num].flags = flags;
 }
 
+/*Initilizes some shit*/
 
+void init_idt(void)
+{
+    idt_set_gate(0, (uint32_t)isr0, 0x08, 0x8E);
+    /*idtp.limit has to be -1 mate*/
+    idtp.limit = (sizeof(struct idt_entry)* 256 ) -1;
+    idtp.base = (uint32_t)&idt;
+    /*Some fucking ancient greek language, OH*/
+    asm volatile("lidt %0" : : "m"(idtp));
+    
+}   
 
-
+void isr0_handler(void)
+{
+    
+    blue_screen();
+    
+    terminal_writestring("***DIVIDED BY ZERO***\n");
+    terminal_writestring("Muhmil? Yes");
+    
+    asm volatile("cli; hlt");
+   
+}
 
 
 /*Honestly, I do not know what to do rn....*/
