@@ -8,7 +8,7 @@ extern void isr0();
 /*Spaghetti code written By;
     AlbertEinste1 at 6:46 PM 12/12/2026*/
 
-
+extern void irq1_stub();
 
 /*The idt entry boi*/
 
@@ -50,11 +50,13 @@ void init_idt(void)
     /*idtp.limit has to be -1 mate*/
     idtp.limit = (sizeof(struct idt_entry)* 256 ) -1;
     idtp.base = (uint32_t)&idt;
+    idt_set_gate(33, (uint32_t)irq1_stub, 0x08, 0x8E);
     /*Some fucking ancient greek language, OH*/
     asm volatile("lidt %0" : : "m"(idtp));
     
 }   
 
+/*Divide by zero handler, blue screen*/ 
 void isr0_handler(void)
 {
     

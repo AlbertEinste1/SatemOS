@@ -129,7 +129,7 @@ void red_screen(void)
 }
 }
 
-/*Interruption blue screen*/
+/*Interruption+ blue screen*/
 void blue_screen(void)
 {
     terminal_setcolor(vga_entry_color(VGA_COLOR_WHITE, VGA_COLOR_BLUE));
