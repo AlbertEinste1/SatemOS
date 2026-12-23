@@ -33,5 +33,5 @@ void terminal_backspace(void);
 void setcursor(void);
 void red_screen(void);
 void blue_screen(void);
-
+void text_editor(void);
 #endif
