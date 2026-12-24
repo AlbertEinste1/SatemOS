@@ -34,4 +34,8 @@ void setcursor(void);
 void red_screen(void);
 void blue_screen(void);
 void text_editor(void);
+void terminal_go_back(void);
+ void terminal_go_forward(void);
+ void terminal_go_up(void);
+ void terminal_go_down(void);
 #endif

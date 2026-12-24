@@ -3,9 +3,19 @@
 #include "keyboard.h"
 #include "io.h"
 #include "shell.h"
+#include "vga.h"
 
 
- char readkey(void)
+
+static bool extended = false;
+
+#define KEY_UP    0x80
+#define KEY_DOWN  0x81
+#define KEY_LEFT  0x82
+#define KEY_RIGHT 0x83
+
+
+ unsigned char readkey(void)
         {
         static const char keymap[128] = {
             0, 27, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '\b',
@@ -36,11 +46,50 @@
                 shiftCAP = !shiftCAP;
                 return 0;
             }
+
+             if (data == 0xE0)
+                {
+                    extended = true;
+                    return 0;
+                }
+
+                if (extended)
+                {
+                    extended = false;
+                    if (data & 0x80)
+                    {
+                        return 0;
+                    }
+
+                    switch (data)
+                    {
+                    case 0x4B:
+                        return KEY_LEFT;
+                        break;
+                    
+                        case 0x4D:
+                        return KEY_RIGHT;
+                        break;
+
+                        case 0x48:
+                        return KEY_UP;
+                        break;
+
+                        case 0x50:
+                        return KEY_DOWN;
+                        break;
+
+                        
+                    default:
+                        break;
+                    }
+                }
+             
         /*we check if the data isnt above 128 to obviously avoid printing a letter twice*/
         if (data >= 128){
             return 0;
         }  
-             
+        
               if (shiftCAP)
               {
 
@@ -50,12 +99,12 @@
                 return keymap[data];
               }
 
-               
+                
 
            
         
            
-            
+       
             
 
 

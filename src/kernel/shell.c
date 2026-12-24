@@ -51,6 +51,7 @@ void shell(void)
              terminal_writestring("1. divide0x0satemos: DISCLAIMER: RUNNING THIS MAY CAUSE A KERNEL PANIC\n");   
             terminal_writestring("2. help: Displays a lis of basic commands.\n");
             terminal_writestring("3. editor: Simple text editor\n");
+            terminal_writestring("4. KERNELPANICJONSEY: Don't run this.\n");
             terminal_writestring("By AlbertEinste1.\n");
             }
 
@@ -74,7 +75,12 @@ void shell(void)
             len = 0;
             return;
         }
-           
+        
+
+        if (strcmp(buffer, "KERNELPANICJONSEY") == 0)
+        {
+            asm volatile("ud2");
+        }
             
              len = 0;
              terminal_writestring("satem> ");

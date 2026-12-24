@@ -5,6 +5,12 @@
 #include <stdbool.h>
 
 
+#define KEY_UP    0x80
+#define KEY_DOWN  0x81
+#define KEY_LEFT  0x82
+#define KEY_RIGHT 0x83
+
+
 /*CODE WRITTEN BY: AlbertEinste1 at 9:12 PM 12/23/2026 (We just got to the final!, Football final ofc)*/
 
 
@@ -12,12 +18,14 @@
 bool in_editor = false; 
 bool number_one = true;
 
+
 void editor_main()
 {
      
     static size_t len = 0;
     
     static char buffer[MAX_INPUT];
+    static char editor_buffer[2094];
     
     
     if (number_one == true)
@@ -25,7 +33,7 @@ void editor_main()
         text_editor();
         number_one = false;
     }
-        char c = readkey();
+        unsigned char c = readkey();
 
     
 
@@ -69,8 +77,35 @@ void editor_main()
 
         }
       
-
        
+
+        if (c == KEY_LEFT)
+        {
+        
+
+            
+            terminal_go_back();
+            setcursor();
+            
+        }
+
+        if (c == KEY_RIGHT)
+        {
+            terminal_go_forward();
+            setcursor();
+        }
+
+        if (c == KEY_UP)
+        {
+            terminal_go_up();
+            setcursor();
+        }
+
+        if (c == KEY_DOWN)
+        {
+            terminal_go_down();
+            setcursor();
+        }
         else if (c >= 32 && c <= 126)
              {
                 if (len < MAX_INPUT - 1){

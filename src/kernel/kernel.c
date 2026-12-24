@@ -41,6 +41,7 @@
 
     terminal_writestring("BOTTOM\n");
      /*asm volatile("int $0x0");*/
+     //asm volatile("ud2");
      shell_init();
     shell();
    
